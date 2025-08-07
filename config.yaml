@@ -1,0 +1,140 @@
+fields:
+  # Original fields - keep for compatibility
+  harga_unit:
+    label: "Harga Unit (NAB per Unit)"
+    regex: "Harga Unit \\(NAB per Unit\\)\\s*IDR ([\\d.,]+)"
+
+  jumlah_unit:
+    label: "Jumlah Unit yang Ditawarkan"
+    regex: "Jumlah Unit yang Ditawarkan\\*?\\s*([\\d.,]+)"
+
+  # Fixed NAB per Unit extraction - extract the decimal number part more precisely
+  nab_per_unit:
+    label: "NAB per Unit"
+    regex: "(?:NAB/Unit|Harga Unit \\(NAB per Unit\\))\\s*(?:IDR)?\\s*(?:\\d+\\s+)?([\\d]+\\.[\\d]{2})(?=\\s+\\d{2}/|\\s+[A-Z]|$)"
+
+  # Total NAB extraction
+  total_nab:
+    label: "Total NAB"
+    regex: "Total\\s+(?:Nilai Aktiva Bersih|NAB)\\s*(?:IDR)?\\s*([\\d.,]+)\\s*(?:Milyar|Miliar|Trilyun|Trilliun)?"
+
+  # Portfolio composition - Fixed patterns for BNI format
+  portfolio_saham_percentage:
+    label: "Portfolio Saham Percentage"
+    regex: "(?:Saham\\s+([\\d.,]+)%|([\\d.,]+)%[\\s\\n]*Saham)"
+
+  # Portfolio composition - Kas & Deposito
+  portfolio_kas_percentage:
+    label: "Portfolio Kas & Deposito Percentage"
+    regex: "(?:(?:Kas|Deposito)\\s+([\\d.,]+)%|([\\d.,]+)%[\\s\\n]*(?:Kas|Deposito))"
+
+  # Portfolio composition - Pendapatan Tetap
+  portfolio_pendapatan_tetap_percentage:
+    label: "Portfolio Pendapatan Tetap Percentage"
+    regex: "(?:Pendapatan Tetap\\s+([\\d.,]+)%|([\\d.,]+)%\\s*Pendapatan Tetap)"
+
+  # Fund name extraction
+  fund_name:
+    label: "Fund Name"
+    regex: "(?:BNI-AM|BNP Paribas|Reksa Dana)\\s+([^\\n\\r]+?)(?:\\s+(?:Reksa Dana|Fund Fact Sheet)|$)"
+    type: "text"
+
+  # Data date
+  data_date:
+    label: "Data Date"
+    regex: "(?:per|Tanggal:|data per)\\s*(\\d{1,2}\\s+\\w+\\s+\\d{4})"
+    type: "text"
+
+  # Dynamic individual stock holdings - top 10 most common Indonesian stocks
+  stock_bbri:
+    label: "BBRI Percentage"
+    regex: "SAHAM BBRI \\(([\\d.,]+)%\\)"
+
+  stock_bbca:
+    label: "BBCA Percentage"
+    regex: "SAHAM BBCA \\(([\\d.,]+)%\\)"
+
+  stock_bmri:
+    label: "BMRI Percentage"
+    regex: "SAHAM BMRI \\(([\\d.,]+)%\\)"
+
+  stock_tlkm:
+    label: "TLKM Percentage"
+    regex: "SAHAM TLKM \\(([\\d.,]+)%\\)"
+
+  stock_asii:
+    label: "ASII Percentage"
+    regex: "SAHAM ASII \\(([\\d.,]+)%\\)"
+
+  stock_bbni:
+    label: "BBNI Percentage"
+    regex: "SAHAM BBNI \\(([\\d.,]+)%\\)"
+
+  stock_goto:
+    label: "GOTO Percentage"
+    regex: "SAHAM GOTO \\(([\\d.,]+)%\\)"
+
+  stock_ammn:
+    label: "AMMN Percentage"
+    regex: "SAHAM AMMN \\(([\\d.,]+)%\\)"
+
+  stock_icbp:
+    label: "ICBP Percentage"
+    regex: "SAHAM ICBP \\(([\\d.,]+)%\\)"
+
+  stock_akra:
+    label: "AKRA Percentage"
+    regex: "SAHAM AKRA \\(([\\d.,]+)%\\)"
+
+  # Additional common stocks that might appear
+  stock_adhi:
+    label: "ADHI Percentage"
+    regex: "SAHAM ADHI \\(([\\d.,]+)%\\)"
+
+  stock_antm:
+    label: "ANTM Percentage"
+    regex: "SAHAM ANTM \\(([\\d.,]+)%\\)"
+
+  stock_bsde:
+    label: "BSDE Percentage"
+    regex: "SAHAM BSDE \\(([\\d.,]+)%\\)"
+
+  stock_cpin:
+    label: "CPIN Percentage"
+    regex: "SAHAM CPIN \\(([\\d.,]+)%\\)"
+
+  stock_intp:
+    label: "INTP Percentage"
+    regex: "SAHAM INTP \\(([\\d.,]+)%\\)"
+
+  stock_jsmr:
+    label: "JSMR Percentage"
+    regex: "SAHAM JSMR \\(([\\d.,]+)%\\)"
+
+  stock_klbf:
+    label: "KLBF Percentage"
+    regex: "SAHAM KLBF \\(([\\d.,]+)%\\)"
+
+  stock_mncn:
+    label: "MNCN Percentage"
+    regex: "SAHAM MNCN \\(([\\d.,]+)%\\)"
+
+  stock_pgas:
+    label: "PGAS Percentage"
+    regex: "SAHAM PGAS \\(([\\d.,]+)%\\)"
+
+  stock_smgr:
+    label: "SMGR Percentage"
+    regex: "SAHAM SMGR \\(([\\d.,]+)%\\)"
+
+  stock_towr:
+    label: "TOWR Percentage"
+    regex: "SAHAM TOWR \\(([\\d.,]+)%\\)"
+
+  stock_untr:
+    label: "UNTR Percentage"
+    regex: "SAHAM UNTR \\(([\\d.,]+)%\\)"
+
+  stock_wskt:
+    label: "WSKT Percentage"
+    regex: "SAHAM WSKT \\(([\\d.,]+)%\\)"
